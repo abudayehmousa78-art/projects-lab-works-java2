@@ -2,7 +2,7 @@ package java2;
 import java.time.LocalDate;
 import java.util.Random;
 
-public abstract class StaffMember implements Payable, Comparable<StaffMember> {
+public abstract class StaffMember implements Payable, Comparable<StaffMember>, Cloneable {
 
 
 	private String First_Name;
@@ -170,7 +170,22 @@ public abstract class StaffMember implements Payable, Comparable<StaffMember> {
     	return LocalDate.now().getYear() - Date_of_Birth.getYear();
     }
     
-    
+    @Override
+    public StaffMember clone() {
+        try {
+            StaffMember copy = (StaffMember) super.clone();
+            if (address != null) {
+                copy.address = new Address[address.length];
+                for (int i = 0; i < address.length; i++) {
+                    copy.address[i] = new Address(address[i].getStreet(), address[i].getCity(),
+                            address[i].getCountry());
+                }
+            }
+            return copy;
+        } catch (CloneNotSupportedException e) {
+            return null;
+        }
+    }
 
     @Override
 	public int compareTo(StaffMember o) {

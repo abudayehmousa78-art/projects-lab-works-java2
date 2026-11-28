@@ -62,6 +62,7 @@ public class Drive {
 		System.out.println("================================");
 		System.out.println("Sorting ascending by payment : ");
 		runSortTests(list);
+		runShallowCloneTest(list);
 
 	}
 
@@ -116,9 +117,17 @@ public class Drive {
 		return max;
 	}
 
+	public static ArrayList<StaffMember> deepClone(ArrayList<StaffMember> list) {
+		ArrayList<StaffMember> result = new ArrayList<>();
+		for (StaffMember s : list) {
+			result.add(s.clone());
+		}
+		return result;
+	}
+
 	public static void runSortTests(ArrayList<StaffMember> list) {
 
-		ArrayList<StaffMember> copy = (ArrayList<StaffMember>) list.clone();
+		ArrayList<StaffMember> copy = deepClone(list);
 		StaffMember firstOriginal = list.get(0);
 
 		Collections.sort(copy);
@@ -137,18 +146,18 @@ public class Drive {
 		System.out.println("Sort by age");
 		printList(copy);
 
-		System.out.println("\n===== clone test =====");
-		System.out.println("copy == list ? " + (copy == list) );
+		System.out.println("\n===== deep clone test =====");
+		System.out.println("copy == list ? " + (copy == list));
 		System.out.println("same size ? " + (copy.size() == list.size()));
 		System.out.println("original order unchanged ? " + (list.get(0) == firstOriginal));
-		System.out.println("same objects inside (shallow) ? " + (list.contains(copy.get(0))));
+		System.out.println("same objects inside ? " + (list.contains(copy.get(0))));
 
 		StaffMember s = copy.get(0);
 		String oldCompany = s.getCompanyName();
 		s.setCompanyName("CHANGED");
 		boolean affected = false;
 		for (StaffMember x : list) {
-			if (x == s && x.getCompanyName().equals("CHANGED")) {
+			if (x.getCompanyName().equals("CHANGED")) {
 				affected = true;
 			}
 		}
@@ -157,6 +166,25 @@ public class Drive {
 
 		copy.remove(0);
 		System.out.println("after copy.remove(0): copy=" + copy.size() + ", original=" + list.size());
+	}
+	
+	public static void runShallowCloneTest(ArrayList<StaffMember> list) {
+
+		ArrayList<StaffMember> shallow = (ArrayList<StaffMember>) list.clone();
+
+		System.out.println("\n===== shallow clone test =====");
+		System.out.println("shallow == list ? " + (shallow == list));
+		System.out.println("same size ? " + (shallow.size() == list.size()));
+		System.out.println("same objects inside ? " + (shallow.get(0) == list.get(0)));
+
+		StaffMember s = shallow.get(0);
+		String oldCompany = s.getCompanyName();
+		s.setCompanyName("CHANGED");
+		System.out.println("changing object in shallow affects original ? " + list.get(0).getCompanyName().equals("CHANGED"));
+		s.setCompanyName(oldCompany);
+
+		shallow.remove(0);
+		System.out.println("after shallow.remove(0): shallow=" + shallow.size() + ", original=" + list.size());
 	}
 	
 
