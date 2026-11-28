@@ -50,12 +50,12 @@ public class CommissionEmployee extends Employee {
 	public double pay() {
 		double sales = totalSales * price;
 		double commission = 0;
-		if (sales < 15000) {
-			commission = sales * 0.015;
-		} else if (sales >= 15000 && sales <= 20000) {
-			commission = sales * 0.03;
-		} else if (sales > 20000) {
-			commission = sales * 0.05;
+		if (sales < LOW_SALES_LIMIT) {
+			commission = sales * LOW_COMMISSION;
+		} else if (sales >= LOW_SALES_LIMIT && sales <= HIGH_SALES_LIMIT) {
+			commission = sales * MID_COMMISSION;
+		} else if (sales > HIGH_SALES_LIMIT) {
+			commission = sales * HIGH_COMMISSION;
 		}
 		return commission;
 	}

@@ -2,7 +2,7 @@ package java2;
 import java.time.LocalDate;
 import java.util.Random;
 
-public abstract class StaffMember {
+public abstract class StaffMember implements Payable, Comparable<StaffMember> {
 
 
 	private String First_Name;
@@ -163,9 +163,22 @@ public abstract class StaffMember {
         return Company_Name;
     }
 
-    public abstract double pay();
+    public int getAge() {
+    	if(Date_of_Birth == null) {
+    		return 0;
+    	}
+    	return LocalDate.now().getYear() - Date_of_Birth.getYear();
+    }
+    
+    
 
-    public String toString() {
+    @Override
+	public int compareTo(StaffMember o) {
+		return Double.compare(this.pay(), o.pay());
+	}
+    
+
+	public String toString() {
         StringBuilder s = new StringBuilder();
         s.append("\nFirst name : ").append(First_Name);
         s.append("\nLast name : ").append(Last_Name);

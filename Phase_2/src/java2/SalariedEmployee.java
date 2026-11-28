@@ -25,7 +25,7 @@ public class SalariedEmployee extends Employee{
 	}
 
 	public double pay() {
-		return annualSalary / 12;
+		return annualSalary / MONTHS_IN_YEAR;
 	}
 
 	@Override

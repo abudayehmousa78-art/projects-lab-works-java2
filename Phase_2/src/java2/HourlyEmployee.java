@@ -46,10 +46,10 @@ public class HourlyEmployee extends Employee{
 	}
 
 	public double pay() {
-		if (hours <= 120) {
+		if (hours <= REGULAR_HOURS) {
 			return rate * hours;
 		} else {
-			return (hours-120)*1.5*rate+120*rate;
+			return (hours-REGULAR_HOURS)*OVERTIME_RATE*rate+REGULAR_HOURS*rate;
 	}
 		}
 	public double getPay(){

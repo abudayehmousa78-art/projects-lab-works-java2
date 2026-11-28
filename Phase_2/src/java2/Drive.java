@@ -1,7 +1,7 @@
 package java2;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
+import java.util.*;
 
 public class Drive {
 
@@ -61,7 +61,7 @@ public class Drive {
 		System.out.println("top payment : " + top);
 		System.out.println("================================");
 		System.out.println("Sorting ascending by payment : ");
-		sortPayment(list);
+		runSortTests(list);
 
 	}
 
@@ -116,21 +116,48 @@ public class Drive {
 		return max;
 	}
 
-	public static void sortPayment(ArrayList<StaffMember> list) {
-		ArrayList<StaffMember> sort = new ArrayList<>();
-		for (StaffMember s : list) {
-			sort.add(s);
-		}
-		for (int i = 0; i < sort.size(); i++) {
-			for (int j = 0; j < sort.size() - 1; j++) {
-				if (sort.get(j).pay() > sort.get(j + 1).pay()) {
-					StaffMember temp = sort.get(j);
-					sort.set(j, sort.get(j + 1));
-					sort.set(j + 1, temp);
-				}
+	public static void runSortTests(ArrayList<StaffMember> list) {
+
+		ArrayList<StaffMember> copy = (ArrayList<StaffMember>) list.clone();
+		StaffMember firstOriginal = list.get(0);
+
+		Collections.sort(copy);
+		System.out.println("Sort by pay (compareTo)");
+		printList(copy);
+
+		Collections.sort(copy, new SortByFirstName());
+		System.out.println("Sort by first name");
+		printList(copy);
+
+		Collections.sort(copy, new SortByMobile());
+		System.out.println("Sort by mobile number");
+		printList(copy);
+
+		Collections.sort(copy, new SortByAge());
+		System.out.println("Sort by age");
+		printList(copy);
+
+		System.out.println("\n===== clone test =====");
+		System.out.println("copy == list ? " + (copy == list) );
+		System.out.println("same size ? " + (copy.size() == list.size()));
+		System.out.println("original order unchanged ? " + (list.get(0) == firstOriginal));
+		System.out.println("same objects inside (shallow) ? " + (list.contains(copy.get(0))));
+
+		StaffMember s = copy.get(0);
+		String oldCompany = s.getCompanyName();
+		s.setCompanyName("CHANGED");
+		boolean affected = false;
+		for (StaffMember x : list) {
+			if (x == s && x.getCompanyName().equals("CHANGED")) {
+				affected = true;
 			}
 		}
-		printList(sort);
+		System.out.println("changing object in copy affects original ? " + affected);
+		s.setCompanyName(oldCompany);
+
+		copy.remove(0);
+		System.out.println("after copy.remove(0): copy=" + copy.size() + ", original=" + list.size());
 	}
+	
 
 }
