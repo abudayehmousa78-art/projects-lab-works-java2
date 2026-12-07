@@ -51,6 +51,9 @@ public class Drive {
 				new Address[] { new Address("AlAmeerHassan", "Birzeit", "Palistine") }));
 		
 
+		
+		
+		
 		printList(list);
 		System.out.println("total payment is : " + totalPayment(list));
 		System.out.println("avarag payment is :" + averagePayment(list));
